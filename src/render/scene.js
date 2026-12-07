@@ -6,7 +6,7 @@ import { terrainHeight } from '../game/courses.js';
 const clamp=THREE.MathUtils.clamp;
 export class GolfScene {
  constructor(canvas,{onError}={}){
-  this.canvas=canvas;this.onError=onError;this.time=0;this.mode='menu';this.quality='auto';this.renderScale=null;this.gov={t:0,n:0,good:0};this.perf={fps:0,scale:1};this.reducedMotion=false;this.aim=0;this.orbitYaw=0;this.orbitPitch=0;this.avatarYaw=0;this.ballPoint={x:0,z:0};this.shot=null;this.celebration=0;this.disposed=false;
+  this.canvas=canvas;this.time=0;this.mode='menu';this.quality='auto';this.renderScale=null;this.gov={t:0,n:0,good:0};this.perf={fps:0,scale:1};this.reducedMotion=false;this.aim=0;this.orbitYaw=0;this.orbitPitch=0;this.avatarYaw=0;this.ballPoint={x:0,z:0};this.shot=null;this.celebration=0;this.disposed=false;
   this.scene=new THREE.Scene();this.scene.fog=new THREE.Fog('#b4dfe8',550,2000);
   this.camera=new THREE.PerspectiveCamera(49,1,.1,4000);this.camera.position.set(0,16,-25);
   this.renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'high-performance'});
@@ -38,7 +38,7 @@ export class GolfScene {
  }
  setPlayer(profile){
   if(this.avatar)disposeObject(this.avatar);
-  this.profile=profile;this.avatar=createAvatar(profile);this.scene.add(this.avatar);this.placeAvatar();
+  this.avatar=createAvatar(profile);this.scene.add(this.avatar);this.placeAvatar();
  }
  setBall(point){
   if(!point)return;this.ballPoint={x:point.x,z:point.z};
@@ -82,7 +82,6 @@ export class GolfScene {
  }
  // Jump straight to the resolved result. The outcome is already simulated, so skipping only saves waiting.
  skipShot(){if(this.shot)this.shot.skip=true;}
- get shotInFlight(){return !!this.shot;}
  buildTracer(result){
   this.clearTracer();
   const air=result.path.slice(0,(result.landingPathIndex||0)+1);
@@ -91,7 +90,7 @@ export class GolfScene {
   const segments=Math.min(160,air.length*2),radial=6;
   const geometry=new THREE.TubeGeometry(curve,segments,.13,radial,false);geometry.setDrawRange(0,0);
   this.tracerMaterial.opacity=.9;
-  this.tracer=new THREE.Mesh(geometry,this.tracerMaterial);this.tracer.userData={segments,radial,count:air.length-1};this.tracer.renderOrder=2;this.scene.add(this.tracer);
+  this.tracer=new THREE.Mesh(geometry,this.tracerMaterial);this.tracer.userData={segments,radial};this.tracer.renderOrder=2;this.scene.add(this.tracer);
  }
  revealTracer(fraction){
   if(!this.tracer)return;const {segments,radial}=this.tracer.userData;
@@ -128,7 +127,6 @@ export class GolfScene {
  resize(){
   if(this.disposed)return;
   const rect=this.canvas.getBoundingClientRect();const width=Math.max(1,rect.width||this.canvas.clientWidth||window.innerWidth),height=Math.max(1,rect.height||this.canvas.clientHeight||window.innerHeight);
-  this.width=width;this.height=height;
   this.renderer.setPixelRatio(this.pixelRatio());this.perf.scale=+this.renderer.getPixelRatio().toFixed(2);this.renderer.setSize(width,height,false);
   this.camera.aspect=width/height;this.camera.clearViewOffset();
   // Full-screen canvas is shared by the cream editor; keep the model in its left preview pane.

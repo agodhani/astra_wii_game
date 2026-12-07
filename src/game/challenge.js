@@ -2,7 +2,7 @@ import {HOLES} from './courses.js';
 import {totalScore} from './round.js';
 
 const MARKS=['🦅','🐦','🟩','🟨','🟥'];
-export const scoreMark=(strokes,par)=>MARKS[Math.max(0,Math.min(4,strokes-par+2))];
+const scoreMark=(strokes,par)=>MARKS[Math.max(0,Math.min(4,strokes-par+2))];
 export const relativeToPar=n=>n===0?'E':n>0?`+${n}`:`${n}`;
 const COURSE_PAR=HOLES.reduce((s,h)=>s+h.par,0);
 

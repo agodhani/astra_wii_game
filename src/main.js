@@ -20,7 +20,7 @@ const app=document.querySelector('#app'),canvas=document.querySelector('#world')
 const dock=document.createElement('div');dock.id='camera-dock';document.body.append(dock);
 let data=readSave(),screen='menu',overlay=null,returnOverlay=null,tutorialStep=0;
 let setup={courseMode:'nine',hole:0,players:[{id:data.profiles[0].id,input:'keyboard'}]};
-let edited=structuredClone(data.profiles[0]),editOriginal=edited.id;
+let edited=structuredClone(data.profiles[0]);
 let round=data.round,aim=0,clubIndex=0,power=.85,busy=false,charging=null,skipClick=false;
 let activeSceneHole=null,toastTimer,announcementTimer,shotGeneration=0;
 let cameraStatus={state:'idle',message:'Camera off.',calibrated:false},scene;
@@ -111,7 +111,7 @@ function updateHud(){
  document.querySelector('#input-toggle').innerHTML=`${icon(isCamera()?'camera':'keyboard',15)} ${isCamera()?'Camera swing':'Keyboard & mouse'} ▾`;
  document.querySelector('#camera-badge').hidden=!isCamera();
  for(const e of app.querySelectorAll('.club-control button,.aim-controls button,#power-slider'))e.disabled=busy;
- drawMinimap(document.querySelector('#minimap'),h,p.ball,aim,club,power,result);
+ drawMinimap(document.querySelector('#minimap'),h,p.ball,aim,club,result);
  updateCameraStatus();
 }
 function updateCameraStatus(){
@@ -197,7 +197,7 @@ function saveProfile(asNew=false){
 }
 const actions={
  menu:goMenu,setup(){screen='setup';overlay=null;scene.setMode('menu');render();},start:()=>startRound(),practice:()=>startRound(true),resume(){round=data.round;if(round)enterGame();},
- customize(){screen='custom';overlay=null;edited=structuredClone(data.profiles.find(p=>p.id===setup.players[0].id)||data.profiles[0]);editOriginal=edited.id;setSceneHole(HOLES[0]);scene.setMode('avatar');scene.setPlayer(edited);render();},
+ customize(){screen='custom';overlay=null;edited=structuredClone(data.profiles.find(p=>p.id===setup.players[0].id)||data.profiles[0]);setSceneHole(HOLES[0]);scene.setMode('avatar');scene.setPlayer(edited);render();},
  'cancel-custom':goMenu,'save-profile':()=>saveProfile(),'save-new':()=>saveProfile(true),
  pause(){if(screen!=='game')return;charging=null;camera.setArmed(false);overlay='pause';render();},
  continue(){overlay=null;render();},exit:goMenu,
