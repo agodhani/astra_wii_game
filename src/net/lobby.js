@@ -1,8 +1,8 @@
 // Online lobbies over PeerJS's public broker. The host is authoritative: guests send swing intents, the host simulates and broadcasts.
 const ALPHABET='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 export const PEER_PREFIX='bluebaygolf-';
-export const MAX_GUESTS=3;
-export const CODE_LENGTH=6;
+const MAX_GUESTS=3;
+const CODE_LENGTH=6;
 
 export const lobbyCode=(rand=Math.random)=>Array.from({length:CODE_LENGTH},()=>ALPHABET[Math.floor(rand()*ALPHABET.length)]).join('');
 export function normalizeCode(value){

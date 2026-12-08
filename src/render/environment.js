@@ -4,7 +4,6 @@ import { terrainHeight, surfaceAt } from '../game/courses.js';
 
 const TAU=Math.PI*2;
 function random(seed){return ()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};}
-const smooth=(a,b,t)=>a+(b-a)*t;
 export function disposeObject(object){
  const geometries=new Set(),materials=new Set(),textures=new Set();
  object.traverse(child=>{if(child.geometry)geometries.add(child.geometry);for(const m of (Array.isArray(child.material)?child.material:[child.material]))if(m){materials.add(m);for(const v of Object.values(m))if(v?.isTexture)textures.add(v);}});
@@ -65,8 +64,7 @@ export function createEnvironment(hole){
  patch(hole.pin.x,hole.pin.z,hole.greenRadius+1.0,hole.greenRadius+1.0,'#659d36',.03);
  patch(hole.pin.x,hole.pin.z,hole.greenRadius,hole.greenRadius,'#87c449',.06);
  for(const b of hole.bunkers){patch(b.x,b.z,b.rx+.6,b.rz+.6,'#c8bb7c',.05);patch(b.x,b.z,b.rx,b.rz,'#f3deb1',.09,8,'sand');}
- const waters=[];
- for(const p of hole.ponds){patch(p.x,p.z,p.rx+.8,p.rz+.8,'#c5c18b',.07);const water=patch(p.x,p.z,p.rx,p.rz,'#2babb4',.12);water.material.roughness=.3;water.material.metalness=.13;waters.push(water);}
+ for(const p of hole.ponds){patch(p.x,p.z,p.rx+.8,p.rz+.8,'#c5c18b',.07);const water=patch(p.x,p.z,p.rx,p.rz,'#2babb4',.12);water.material.roughness=.3;water.material.metalness=.13;}
  // Sandy rock shelf under the playable plateau.
  for(const side of [-1,1]){
    for(let z=zMin;z<zMax;z+=13){

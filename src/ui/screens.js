@@ -4,8 +4,8 @@ import {PRESETS,SKIN_COLORS,HAIR_COLORS,TOP_COLORS} from '../game/profiles.js';
 import {totalScore,scoreLabel} from '../game/round.js';
 import {relativeToPar,challengeFromRound,challengeVerdict} from '../game/challenge.js';
 
-export const button=(action,text,kind='secondary',ico='')=>`<button class="btn ${kind}" data-action="${action}">${ico?icon(ico):''}${text}</button>`;
-export const brand=()=>`<div class="brand"><span class="brand-mark">${icon('flag',26)}</span><span>BLUE BAY<small>G O L F &nbsp; C L U B</small></span></div>`;
+const button=(action,text,kind='secondary',ico='')=>`<button class="btn ${kind}" data-action="${action}">${ico?icon(ico):''}${text}</button>`;
+const brand=()=>`<div class="brand"><span class="brand-mark">${icon('flag',26)}</span><span>BLUE BAY<small>G O L F &nbsp; C L U B</small></span></div>`;
 const heading=(eyebrow,title,description='')=>`<div class="section-heading"><span class="eyebrow">${eyebrow}</span><h1>${title}</h1>${description?`<p>${description}</p>`:''}</div>`;
 const option=(value,label,current)=>`<option value="${value}" ${value===current?'selected':''}>${esc(label)}</option>`;
 const chips=(field,values,current)=>`<div class="chips">${values.map(v=>`<button data-field="${field}" data-value="${v}" class="chip ${current===v?'selected':''}" aria-pressed="${current===v}">${v.replace(/\b\w/g,c=>c.toUpperCase())}</button>`).join('')}</div>`;

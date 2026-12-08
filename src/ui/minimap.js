@@ -64,7 +64,7 @@ function drawGreenRead(ctx,hole,px,py,scale){
  ctx.restore();
 }
 
-export function drawMinimap(canvas,hole,ball,aim,club,power,prediction){
+export function drawMinimap(canvas,hole,ball,aim,club,prediction){
  const dpr=Math.min(globalThis.devicePixelRatio||1,2),w=220,h=330;
  if(canvas.width!==w*dpr||canvas.height!==h*dpr){canvas.width=w*dpr;canvas.height=h*dpr;}
  const ctx=canvas.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);

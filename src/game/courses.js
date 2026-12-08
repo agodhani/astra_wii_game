@@ -15,12 +15,12 @@ export const HOLES = layouts.map(([name,par,length,path,bunkers,ponds],id)=>({
   width:21+(id%3)*2,greenRadius:18,bunkers:bunkers.map(([x,z,rx,rz])=>({x,z,rx,rz})),ponds:ponds.map(([x,z,rx,rz])=>({x,z,rx,rz})),
   wind:{x:[1.2,-1,2,0.7,-0.6,1.6,-1.7,2.3,1.1][id],z:[0.5,1,-0.3,-1,0.4,-0.8,1,0.7,-0.7][id]},
 }));
-export function segmentDistance(p,a,b){
+function segmentDistance(p,a,b){
   const dx=b.x-a.x,dz=b.z-a.z,t=Math.max(0,Math.min(1,((p.x-a.x)*dx+(p.z-a.z)*dz)/(dx*dx+dz*dz||1)));
   return Math.hypot(p.x-a.x-t*dx,p.z-a.z-t*dz);
 }
-export function fairwayDistance(hole,p){return Math.min(...hole.path.slice(1).map((b,i)=>segmentDistance(p,hole.path[i],b)));}
-export const inEllipse=(p,e)=>((p.x-e.x)/e.rx)**2+((p.z-e.z)/e.rz)**2<1;
+function fairwayDistance(hole,p){return Math.min(...hole.path.slice(1).map((b,i)=>segmentDistance(p,hole.path[i],b)));}
+const inEllipse=(p,e)=>((p.x-e.x)/e.rx)**2+((p.z-e.z)/e.rz)**2<1;
 export function surfaceAt(hole,p){
   if(p.x < -105 || p.x > 105 || p.z < -55 || p.z > hole.length+65)return 'out';
   if(hole.ponds.some(e=>inEllipse(p,e)))return 'water';

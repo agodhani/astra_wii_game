@@ -121,11 +121,6 @@ export class GestureInterpreter {
     return this.getState();
   }
 
-  resetTracking() {
-    this.resetMotion(this.calibration ? 'tracking-lost' : 'uncalibrated');
-    return this.getState();
-  }
-
   resetMotion(phase) {
     this.phase = phase;
     this.readyFrames = 0;
@@ -274,8 +269,4 @@ export class GestureInterpreter {
   getState() {
     return this.result(0);
   }
-}
-
-export function createGestureInterpreter(options) {
-  return new GestureInterpreter(options);
 }
